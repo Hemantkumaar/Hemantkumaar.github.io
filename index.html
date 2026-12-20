@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hemant Kumaar — Backend and data engineer</title>
+<meta name="claude:search" content="An interactive one-page portfolio website for a backend and data engineer. Visitors pick the role they are hiring for to reshape the page, crash and revive nodes in a live three-node consensus cluster simulation, replay a load test, and browse projects, experience, skills and contact links. Similar to a developer portfolio or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5b5650,#a39d95);--panel:light-dark(#fff,#221f1c);--line:light-dark(#cfcac2,#36322d);--acc:#c8371e;--acc2:light-dark(#c8371e,#ff6a4d);--soft:light-dark(#f6e3dd,#3a1f19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.08;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+nav b{margin-right:auto;font-size:17px}
+nav .links{display:flex;gap:18px;overflow-x:auto}
+nav .links a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 0;flex:none}
+nav .links a:hover{color:var(--ink)}
+</style>
+<nav><div class="wrap"><b>Hemant Kumaar</b><div class="links"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<style>
+.hero{padding:clamp(32px,5vw,64px) 0 clamp(40px,6vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ask{font-size:14.5px;color:var(--mute);margin-bottom:8px}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.roles button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);font-size:15px;font-weight:500}
+.roles button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.02em}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:34em;margin:18px 0 26px}
+.hero p.lead strong{color:var(--ink);font-weight:500}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;text-decoration:none;font-weight:500;border:1.5px solid var(--ink);background:none}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.facts div{font-size:14px;color:var(--mute)}
+.facts b{display:block;font-size:22px;color:var(--ink)}
+.cluster{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.cluster .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cluster h2{font-size:19px}
+.cluster .term{font-size:14px;color:var(--mute)}
+.cluster svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.cap{min-height:3.2em;font-size:15px;padding:2px 2px 10px}
+.cap b{color:var(--acc2)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.ctl button{min-height:44px;padding:0 14px;border-radius:6px;border:1.5px solid var(--ink);background:none;font-weight:500;font-size:15px}
+.ctl button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.ctl button:disabled{opacity:.4;cursor:not-allowed}
+.hint{font-size:13.5px;color:var(--mute);margin-top:10px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.node{cursor:pointer}
+.node circle.b{fill:var(--bg);stroke:var(--ink);stroke-width:2;transition:fill .3s}
+.node.lead circle.b{fill:var(--acc);stroke:var(--acc)}
+.node.cand circle.b{fill:var(--soft);stroke:var(--acc2);stroke-dasharray:5 4}
+.node.down circle.b{fill:var(--line);stroke:var(--mute);stroke-dasharray:3 4}
+.node:hover circle.b{stroke-width:4}
+.node text{font:700 15px "Schibsted Grotesk",sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.node.lead text.n{fill:#fff}
+.node text.r{font-weight:400;font-size:12.5px;fill:var(--mute)}
+.node.down text{fill:var(--mute)}
+.edge{stroke:var(--line);stroke-width:2}
+.pkt{fill:var(--acc2)}.pkt.ok{fill:var(--ink)}.pkt.vote{fill:none;stroke:var(--acc2);stroke-width:3}
+.log rect{fill:var(--line)}.log rect.on{fill:var(--ink)}.log rect.cm{fill:var(--acc2)}
+</style>
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="ask">What are you hiring for?</div>
+    <div class="roles" id="roles"></div>
+    <h1 id="h1">I build backend systems and the data pipelines behind them.</h1>
+    <p class="lead" id="lead">I'm Hemant, an <strong>M.S. Data Science student at Seattle University</strong> (3.94 GPA, graduating May 2027). I spent 15 months supporting <strong>Sony Interactive Entertainment's production storage</strong>, and I've written a Raft-replicated key-value store from scratch.</p>
+    <div class="btns"><a class="btn p" href="#work">See my projects</a><a class="btn" href="https://github.com/Hemantkumaar">GitHub</a><a class="btn" href="https://www.linkedin.com/in/hemant-kumaar">LinkedIn</a></div>
+    <div class="facts"><div><b>6,000+ req/s</b>Raft key-value store</div><div><b>56 ms p95</b>WebSocket server, 500K msgs</div><div><b>15 months</b>production ops for Sony</div></div>
+  </div>
+  <figure class="cluster">
+    <div class="top"><h2>Try to break my Raft cluster</h2><span class="term" id="term">Term 1</span></div>
+    <svg id="raft" viewBox="0 0 520 330" role="group" aria-label="Three-node Raft cluster. Click a node to crash or revive it.">
+      <line class="edge" x1="260" y1="62" x2="110" y2="238"/><line class="edge" x1="260" y1="62" x2="410" y2="238"/><line class="edge" x1="110" y1="238" x2="410" y2="238"/>
+      <g id="pk"></g><g id="nodes"></g>
+    </svg>
+    <div class="cap" id="cap" aria-live="polite">Node A is the leader. Write a key, or click a node to crash it.</div>
+    <div class="ctl"><button class="p" id="write">Write a key</button><button id="kill">Crash the leader</button><button id="reset">Reset</button></div>
+    <div class="hint">Filled squares are log entries; red ones are committed. A write commits once a majority (2 of 3) has it. This is a simplified simulation of how MiniRaftKV behaves.</div>
+  </figure>
+</div></header>
+
+<style>
+section{padding:clamp(48px,7vw,84px) 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.015em;margin-bottom:10px}
+section .sub{color:var(--mute);max-width:40em;margin:0 0 34px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;transition:border-color .3s,box-shadow .3s}
+.card.fit{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.card.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px}
+.tag{display:none;align-self:flex-start;background:var(--acc);color:#fff;font-size:13px;font-weight:500;padding:3px 10px;border-radius:4px;margin-bottom:10px}
+.card.fit .tag{display:inline-block}
+.card h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:6px}
+.card .stack{font-size:14px;color:var(--mute);margin-bottom:14px}
+.card ul{margin:0 0 18px;padding-left:1.1em}
+.card li{margin-bottom:7px}
+.go{margin-top:auto;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.go a{font-weight:500;text-decoration:none;border-bottom:2px solid var(--acc);padding:6px 0}
+.metrics{display:grid;gap:14px;align-content:start}
+.m{border-top:2px solid var(--ink);padding-top:10px}
+.m b{font-size:clamp(28px,3.4vw,40px);display:block;line-height:1.05}
+.m span{color:var(--mute);font-size:14.5px}
+.m.hot{border-color:var(--acc)}.m.hot b{color:var(--acc2)}
+.bar{display:grid;grid-template-columns:10em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px;margin-bottom:6px}
+.bar i{display:block;height:14px;background:var(--line);border-radius:2px;width:0;transition:width 1s ease-out}
+.bar i.best{background:var(--acc)}
+.bar em{font-style:normal;text-align:right;font-weight:500}
+.lt{border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 18px}
+.lt .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.lt .row b{display:block;font-size:22px;color:var(--ink)}
+.lt .track{height:10px;background:var(--line);border-radius:5px;margin:12px 0;overflow:hidden}
+.lt .track i{display:block;height:100%;width:0;background:var(--acc)}
+.lt button{min-height:44px;padding:0 14px;border-radius:6px;border:1.5px solid var(--ink);background:none;font-weight:500}
+.lt small{display:block;color:var(--mute);font-size:13px;margin-top:8px}
+@media(max-width:860px){.proj{grid-template-columns:1fr}.card.big{grid-template-columns:1fr}}
+</style>
+<section id="work"><div class="wrap">
+  <h2>Featured projects</h2>
+  <p class="sub" id="worksub">Each one is on GitHub with a README, and the numbers come from my own load tests and evaluations.</p>
+  <div class="proj">
+    <article class="card big" data-r="backend infra">
+      <div style="display:flex;flex-direction:column">
+        <span class="tag">Most relevant to you</span>
+        <h3>MiniRaftKV: a distributed key-value store</h3>
+        <div class="stack">Java · gRPC · Protocol Buffers · July 2026</div>
+        <ul>
+          <li>I implemented <strong>Raft consensus from scratch</strong> on a 3-node gRPC cluster, covering leader election, log replication and crash recovery from persisted term, vote and log state.</li>
+          <li>The replicated state machine is an <strong>LSM-tree storage engine</strong> with a sorted MemTable, immutable SSTables, flush on capacity and compaction.</li>
+          <li>While testing I traced and fixed a leader-election bug that made newly elected leaders start fresh elections.</li>
+        </ul>
+        <div class="go"><a href="https://github.com/Hemantkumaar/mini-raft-kv">View code on GitHub</a><a href="#top" id="tryit">Try the cluster above</a></div>
+      </div>
+      <div class="metrics">
+        <div class="m hot"><b>6,000+</b><span>requests per second with 100 concurrent clients</span></div>
+        <div class="m"><b>7×</b><span>throughput of a single serial client</span></div>
+        <div class="m"><b>3 nodes</b><span>keeps serving with any one down</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-r="backend infra">
+      <span class="tag">Most relevant to you</span>
+      <h3>ChatFlow: a load-tested WebSocket chat server</h3>
+      <div class="stack">Java · Spring Boot · WebSocket · AWS EC2</div>
+      <ul>
+        <li>I built a Spring Boot WebSocket server, deployed it on AWS EC2 and wrote a multithreaded Java client to load-test it.</li>
+        <li>The test sent <strong>500,000 messages over 96 connections</strong>.</li>
+      </ul>
+      <div class="lt">
+        <div class="row"><div><b id="ltm">0</b>messages</div><div><b>~1,700/s</b>throughput</div><div><b>56 ms</b>p95 latency</div></div>
+        <div class="track"><i id="ltb"></i></div>
+        <button id="ltgo">Replay the load test</button>
+        <small>Replays the measured run at 50× speed.</small>
+      </div>
+      <div class="go"><a href="https://github.com/Hemantkumaar/chatflow-server">Server code</a><a href="https://github.com/Hemantkumaar/chatflow-client">Load tester</a></div>
+    </article>
+
+    <article class="card" data-r="data">
+      <span class="tag">Most relevant to you</span>
+      <h3>Predicting the 2026 FIFA World Cup</h3>
+      <div class="stack">Python · SQLite · scikit-learn · XGBoost · team of 2</div>
+      <ul>
+        <li>We built a SQLite database joining <strong>49,071 international matches</strong> with World Cup, goalscorer and weather data, and computed Elo ratings across the full history.</li>
+        <li>We trained logistic regression, random forest and XGBoost models to predict match outcomes:</li>
+      </ul>
+      <div id="fifa" style="margin-bottom:18px"></div>
+      <div class="go"><a href="https://github.com/Hemantkumaar/Predicting-FIFA-World-Cup-2026">View code</a><a href="https://predicting-fifa-world-cup-2026.vercel.app">Play the bracket demo</a></div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.exp{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:24px 40px}
+.exp .when{color:var(--mute);font-size:15px}
+.exp h3{font-size:22px;margin-bottom:4px}
+.exp .org{color:var(--mute);margin-bottom:12px}
+.exp ul{margin:0;padding-left:1.1em}.exp li{margin-bottom:7px}
+.award{display:inline-block;margin-top:14px;background:var(--acc);color:#fff;padding:6px 12px;border-radius:4px;font-size:14.5px;font-weight:500}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:44px}
+.edu div{border-top:2px solid var(--ink);padding-top:12px}
+.edu b{font-size:19px;display:block}.edu span{color:var(--mute);font-size:15px}
+@media(max-width:700px){.exp,.edu{grid-template-columns:1fr}.exp{gap:6px}}
+</style>
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="sub">Keeping production systems healthy taught me how distributed systems actually fail.</p>
+  <div class="exp">
+    <div class="when">May 2024 – Aug 2025<br>Coimbatore, India</div>
+    <div>
+      <h3>Technical Operations Analyst</h3>
+      <div class="org">KGiSL Technologies · client: Sony Interactive Entertainment</div>
+      <ul>
+        <li>I kept Sony Interactive Entertainment's <strong>production Ceph storage clusters</strong> healthy, debugging failures alongside the teams who depended on them.</li>
+        <li>I used Grafana dashboards to monitor cluster health and narrow down incidents.</li>
+        <li>I wrote <strong>runbooks for recurring incidents</strong>, so repeat issues were fixed without escalation.</li>
+      </ul>
+      <span class="award">Most Valuable Employee: resolved the most tickets on the team</span>
+    </div>
+  </div>
+  <div class="edu">
+    <div><b>M.S., Data Science</b><span>Seattle University · Sep 2025 – May 2027 · GPA 3.94</span></div>
+    <div><b>B.E., Computer Science</b><span>Kumaraguru College of Technology · 2020 – 2024</span></div>
+  </div>
+</div></section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.skills>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px}
+.skills h3{font-size:18px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 13px;font-size:14.5px;min-height:36px}
+.chips button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.where{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:16px 20px;min-height:3.5em}
+@media(max-width:860px){.skills{grid-template-columns:1fr}}
+</style>
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="sub">Click any skill to see where I've used it.</p>
+  <div class="skills" id="sk"></div>
+  <div class="where" id="where" aria-live="polite">Pick a skill above.</div>
+</div></section>
+
+<style>
+.contact{background:var(--acc);color:#fff;border:0}
+.contact h2{color:#fff}
+.contact p{max-width:38em;font-size:18px;margin:0 0 26px;opacity:.95}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.w{background:#fff;color:#8f2312}
+footer{padding:22px 0;font-size:14px;color:var(--mute)}
+</style>
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Let's talk</h2>
+  <p>I'm open to full-time backend, data engineering and ML engineering roles, and I'm based in Seattle. Email is the fastest way to reach me: hemantaruljothi@gmail.com</p>
+  <div class="row"><button class="btn w" id="copy">Copy my email</button><a class="btn" href="mailto:hemantaruljothi@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/hemant-kumaar">LinkedIn</a><a class="btn" href="https://github.com/Hemantkumaar">GitHub</a></div>
+</div></section>
+<footer><div class="wrap">Aruljothi Hemant Kumaar · Seattle, WA</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---- role switcher ---- */
+const roles={
+  all:{l:"Everything",h:"I build backend systems and the data pipelines behind them.",p:"I'm Hemant, an <strong>M.S. Data Science student at Seattle University</strong> (3.94 GPA, graduating May 2027). I spent 15 months supporting <strong>Sony Interactive Entertainment's production storage</strong>, and I've written a Raft-replicated key-value store from scratch."},
+  backend:{l:"Backend engineer",h:"I write backend services in Java and measure how they hold up.",p:"I built <strong>Raft consensus and an LSM-tree storage engine from scratch</strong>, and a Spring Boot WebSocket server that I load-tested on AWS with 500K messages. I'm finishing my M.S. at Seattle University (May 2027)."},
+  data:{l:"Data or ML engineer",h:"I turn messy data into pipelines and models that hold up.",p:"I'm an <strong>M.S. Data Science student at Seattle University</strong> (3.94 GPA). I built a SQLite pipeline over <strong>49,071 international matches</strong> and models that beat the baseline by 8.5 points, and I know the storage and infrastructure that data runs on."},
+  infra:{l:"Infra or forward-deployed",h:"I keep production systems running and know how they fail.",p:"For 15 months I kept <strong>Sony Interactive Entertainment's production Ceph clusters</strong> healthy and was named Most Valuable Employee for resolving the most tickets. I've also built Raft from scratch to understand failure from the inside."}
+};
+let role='all';
+$('roles').innerHTML=Object.entries(roles).map(([k,r])=>`<button data-k="${k}" aria-pressed="${k==='all'}">${r.l}</button>`).join('');
+$('roles').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;role=b.dataset.k;
+  for(const x of $('roles').children)x.setAttribute('aria-pressed',x===b);
+  const r=roles[role];$('h1').textContent=r.h;$('lead').innerHTML=r.p;
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('fit',role!=='all'&&c.dataset.r.split(' ').includes(role)));
+  $('worksub').textContent=role==='all'?'Each one is on GitHub with a README, and the numbers come from my own load tests and evaluations.':'Projects that matter most for a '+r.l.toLowerCase()+' role are outlined in red.';
+  try{localStorage.setItem('hk-role',role)}catch(e){}
+});
+try{const s=localStorage.getItem('hk-role');if(s&&roles[s])$('roles').querySelector(`[data-k="${s}"]`).click()}catch(e){}
+
+/* ---- FIFA bars ---- */
+$('fifa').innerHTML=[["Baseline",49,""],["Best model (XGBoost)",57.5,"best"]].map(([l,v,c])=>`<div class="bar"><span>${l}</span><i class="${c}" data-w="${v/60*100}"></i><em>${v}%</em></div>`).join('')+'<div style="font-size:14px;color:var(--mute)">Accuracy on held-out matches. ROC-AUC of the best model: 0.69.</div>';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.4});
+io.observe($('fifa'));
+
+/* ---- load test replay ---- */
+let ltRun=false;
+$('ltgo').addEventListener('click',()=>{
+  if(ltRun)return;ltRun=true;const total=500000,dur=reduce?1:5800;let t0=null;
+  $('ltgo').textContent='Running…';
+  const f=ts=>{t0??=ts;const k=Math.min((ts-t0)/dur,1);$('ltm').textContent=Math.round(total*k).toLocaleString('en-US');$('ltb').style.width=k*100+'%';
+    if(k<1)requestAnimationFrame(f);else{ltRun=false;$('ltgo').textContent='Replay again'}};
+  requestAnimationFrame(f);
+});
+
+/* ---- skills ---- */
+const sk=[["Backend and systems",["Java","Spring Boot","gRPC","Protocol Buffers","WebSocket","Raft","LSM trees"]],["Data and ML",["Python","SQL","SQLite","scikit-learn","XGBoost","Elo ratings"]],["Cloud and operations",["AWS EC2","Ceph","Grafana","Docker","Ansible","Linux","Git"]]];
+const used={"Java":"MiniRaftKV, ChatFlow server and its multithreaded load tester.","Spring Boot":"ChatFlow's WebSocket server, deployed on AWS EC2.","gRPC":"MiniRaftKV: all Raft RPCs between the three nodes.","Protocol Buffers":"MiniRaftKV's message definitions for votes and log entries.","WebSocket":"ChatFlow: 500K messages over 96 connections at 56 ms p95.","Raft":"MiniRaftKV: leader election, log replication and crash recovery, written from scratch.","LSM trees":"MiniRaftKV's storage engine: MemTable, SSTables, flush and compaction.","Python":"The FIFA World Cup prediction pipeline and models, and my M.S. coursework.","SQL":"Querying and joining match, goalscorer and weather tables for the FIFA project.","SQLite":"The FIFA project's database of 49,071 international matches.","scikit-learn":"Logistic regression and random forest models in the FIFA project.","XGBoost":"The best FIFA model: 57.5% accuracy against a 49% baseline.","Elo ratings":"Team-strength ratings computed over the full match history for the FIFA project.","AWS EC2":"Hosting and load-testing ChatFlow.","Ceph":"15 months keeping Sony Interactive Entertainment's production Ceph clusters healthy.","Grafana":"Monitoring cluster health at KGiSL for Sony.","Docker":"Packaging services for local multi-node testing.","Ansible":"Automating server configuration.","Linux":"Daily work on production storage servers at KGiSL.","Git":"Every project on my GitHub."};
+$('sk').innerHTML=sk.map(([h,l])=>`<div><h3>${h}</h3><div class="chips">${l.map(x=>`<button>${x}</button>`).join('')}</div></div>`).join('');
+$('sk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#sk button').forEach(x=>x.classList.toggle('on',x===b));
+  $('where').innerHTML='';const s=document.createElement('strong');s.textContent=b.textContent+': ';$('where').append(s,used[b.textContent]||'');});
+
+/* ---- copy email ---- */
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('hemantaruljothi@gmail.com');$('copy').textContent='Copied!'}catch(e){$('copy').textContent='hemantaruljothi@gmail.com'}setTimeout(()=>$('copy').textContent='Copy my email',2200)});
+
+/* ---- Raft simulation ---- */
+const ns="http://www.w3.org/2000/svg",N=[[260,62,"A"],[110,238,"B"],[410,238,"C"]],MAX=8;
+let S,gen=0;
+function init(){gen++;S={up:[1,1,1],state:['lead','fol','fol'],leader:0,term:1,log:[2,2,2],commit:2,busy:false,electing:false};$('pk').innerHTML='';draw();say('Node A is the leader. Write a key, or click a node to crash it.')}
+function say(t){$('cap').innerHTML=t}
+function draw(){
+  $('term').textContent='Term '+S.term;
+  $('nodes').innerHTML=N.map(([x,y,n],i)=>{
+    const st=!S.up[i]?'down':S.state[i];
+    const label={lead:'Leader',fol:'Follower',cand:'Candidate',down:'Crashed: click to revive'}[st];
+    const logs=Array.from({length:MAX},(_,k)=>`<rect x="${x-51+k*13}" y="${y+38}" width="10" height="10" rx="1" class="${k<S.log[i]?(k<S.commit?'cm':'on'):''}"/>`).join('');
+    return `<g class="node ${st}" data-i="${i}" tabindex="0" role="button" aria-label="Node ${n}, ${label}"><circle class="b" cx="${x}" cy="${y}" r="30"/><circle cx="${x}" cy="${y}" r="44" fill="transparent"/><text class="n" x="${x}" y="${y+5}">${n}</text><g class="log">${logs}</g><text class="r" x="${x}" y="${y+66}">${label}</text></g>`}).join('');
+  const L=S.leader;$('write').disabled=S.busy||S.electing||L<0;
+  $('kill').disabled=S.electing||L<0;
+}
+function send(a,b,cls,done){
+  const p=document.createElementNS(ns,'circle');p.setAttribute('r',cls==='vote'?8:7);p.setAttribute('class','pkt '+cls);$('pk').appendChild(p);
+  const [x1,y1]=N[a],[x2,y2]=N[b],g=gen;let t0=null;
+  const f=ts=>{t0??=ts;const k=reduce?1:Math.min((ts-t0)/650,1);p.setAttribute('cx',x1+(x2-x1)*k);p.setAttribute('cy',y1+(y2-y1)*k);if(k<1)requestAnimationFrame(f);else{p.remove();if(g===gen&&S.up[a]&&S.up[b]&&done)done()}};
+  requestAnimationFrame(f);
+}
+const live=()=>[0,1,2].filter(i=>S.up[i]);
+function write(){
+  const L=S.leader;if(L<0||S.busy)return;S.busy=true;
+  if(S.log[L]>=MAX){S.log=S.log.map(()=>2);S.commit=2;say('Log full, so the entries were <b>compacted into an SSTable</b>. Starting fresh.')}
+  S.log[L]++;const idx=S.log[L];draw();
+  const fol=live().filter(i=>i!==L);
+  say(`Leader ${N[L][2]} appended entry ${idx} and is sending it to ${fol.length?fol.map(i=>N[i][2]).join(' and '):'no one'}…`);
+  if(!fol.length){setTimeout(()=>{S.busy=false;draw();say(`Entry ${idx} is <b>not committed</b>: only 1 of 3 nodes has it, and a majority needs 2. Revive a node.`)},700);return}
+  let acks=0,done=false;
+  fol.forEach(i=>send(L,i,'',()=>{S.log[i]=Math.max(S.log[i],idx);draw();send(i,L,'ok',()=>{acks++;
+    if(!done){done=true;S.commit=Math.max(S.commit,idx);say(`Entry ${idx} is <b>committed</b>: ${N[L][2]} and ${N[i][2]} both have it, which is a majority.`)}
+    if(acks===fol.length){S.busy=false;draw()}})}));
+}
+function crash(i){
+  gen++;S.up[i]=0;S.state[i]='fol';$('pk').innerHTML='';S.busy=false;
+  if(i===S.leader){S.leader=-1;draw();say(`Leader ${N[i][2]} crashed. The followers stop hearing heartbeats…`);setTimeout(elect,1300)}
+  else{draw();const n=live().length;say(n>=2?`${N[i][2]} crashed. The cluster still has a majority (${n} of 3), so writes keep working.`:`${N[i][2]} crashed too. With only 1 of 3 nodes up, <b>no write can commit</b>, which is exactly what Raft should do.`)}
+}
+function elect(){
+  const up=live();if(S.leader>=0||S.electing)return;
+  if(up.length<2){draw();say(`Only ${up.length} node is up, so <b>no leader can be elected</b>. Click a crashed node to revive it.`);return}
+  S.electing=true;const c=up.sort((a,b)=>S.log[b]-S.log[a])[0];S.term++;S.state[c]='cand';draw();
+  say(`${N[c][2]} timed out first, moved to term ${S.term} and is asking for votes…`);
+  const others=up.filter(i=>i!==c);let got=0;
+  others.forEach(i=>send(c,i,'vote',()=>send(i,c,'ok',()=>{if(++got===1){S.state[c]='lead';S.leader=c;S.electing=false;
+    const ld=S.log[c];up.forEach(j=>{S.log[j]=ld});draw();say(`${N[c][2]} won ${got+1} of 3 votes and is the <b>new leader in term ${S.term}</b>. No committed write was lost.`)}})));
+}
+function revive(i){
+  S.up[i]=1;S.state[i]='fol';draw();
+  if(S.leader>=0){const L=S.leader;say(`${N[i][2]} restarted from its saved log and is catching up from leader ${N[L][2]}…`);
+    send(L,i,'',()=>{S.log[i]=S.log[L];draw();say(`${N[i][2]} is back in sync as a follower.`)})}
+  else{say(`${N[i][2]} is back. Now there's a majority, so an election can start…`);setTimeout(elect,900)}
+}
+function tap(e){const g=e.target.closest('.node');if(!g||S.electing)return;const i=+g.dataset.i;S.up[i]?crash(i):revive(i)}
+$('nodes').addEventListener('click',tap);
+$('nodes').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(e)}});
+$('write').addEventListener('click',write);
+$('kill').addEventListener('click',()=>{if(S.leader>=0)crash(S.leader)});
+$('reset').addEventListener('click',init);
+$('tryit').addEventListener('click',e=>{e.preventDefault();document.querySelector('.cluster').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
+init();
+}
+</script>
+</body>
+</html>
